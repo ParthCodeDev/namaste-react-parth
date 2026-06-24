@@ -1,0 +1,31 @@
+{
+  "name": "react-learning",
+  "version": "1.0.0",
+  "description": "Learning and making use of react in depth",
+  "keywords": [
+    "react",
+    "redux",
+    "javascript"
+  ],
+  "homepage": "https://github.com/ParthCodeDev/namaste-react-parth#readme",
+  "bugs": {
+    "url": "https://github.com/ParthCodeDev/namaste-react-parth/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ParthCodeDev/namaste-react-parth.git"
+  },
+  "license": "ISC",
+  "author": "Parth Nayak",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  }
+}
