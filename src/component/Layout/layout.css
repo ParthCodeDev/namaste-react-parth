@@ -1,0 +1,84 @@
+/* Shimmer UI styles for loading states */
+
+.shimmer-card {
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+    width: 250px;
+    margin-bottom: 10px;
+    padding: 10px;
+    gap: 26px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.shimmer-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.shimmer-img {
+    height: 150px;
+    width: 100%;
+    background: #eef2f5;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-line {
+    background: #eef2f5;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-title {
+    height: 20px;
+    width: 80%;
+    margin-bottom: 12px;
+}
+
+.shimmer-text {
+    height: 14px;
+    width: 60%;
+    margin-bottom: 8px;
+}
+
+.shimmer-text-short {
+    height: 14px;
+    width: 40%;
+    margin-bottom: 8px;
+}
+
+/* Shimmer animation overlay for elements */
+.shimmer-img::after,
+.shimmer-line::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(238, 242, 245, 0) 0%,
+        rgba(255, 255, 255, 0.6) 50%,
+        rgba(238, 242, 245, 0) 100%
+    );
+    animation: shimmer-swipe 1.6s infinite ease-in-out;
+}
+
+@keyframes shimmer-swipe {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
