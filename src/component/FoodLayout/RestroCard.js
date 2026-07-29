@@ -6,7 +6,11 @@ const foodImage = new URL(
 );
 
 
-
+/**
+ * Render the card layout for the food app
+ * @param {*} props 
+ * @returns 
+ */
 const RestroCard = (props) => {
     const restroCardData = props.restroCardData
     console.log('restroCardData', restroCardData)

@@ -3,26 +3,36 @@ import RestroCard from "../FoodLayout/RestroCard";
 import API_URLS from "../../utils/constant";
 import "./layout.css";
 
-const Body = () => {
-    const [restroCardData, setRestroCardData] = useState([]);
+const Body = (props) => {
+    const [restroCardData, setRestroCardData] = useState(props.restroData || []);
+    const [filterRestroCard, setFilterRestroCard] = useState(props.restroData || []);
+    const [searchText, setSearchText] = useState('');
 
     useEffect(() => {
-        fetchData();
-    }, [])
+        if (searchText === '') {
+            setFilterRestroCard(restroCardData);
+            return;
+        }
 
-    const fetchData = async () => {
-        const res = await fetch(`${API_URLS.BASE_URL}${API_URLS.RESTURANT_LIST}`);
-        const result = await res.json();
-        const cardsList = result?.data?.data?.cards?.[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants || [];
-        setTimeout(() => {
-            setRestroCardData(cardsList);
-        }, 1500)
+        const timer = setTimeout(() => {
+            const filteredData = restroCardData?.filter(item => {
+                return item?.info?.name?.toLowerCase().includes(searchText.toLowerCase());
+            });
+            console.log('filteredData', filteredData);
+            setFilterRestroCard(filteredData);
+        }, 200);
 
+        return () => clearTimeout(timer);
+    }, [searchText, restroCardData]);
+
+    const handleSearchText = (event) => {
+        console.log('Event change', event.target.value);
+        setSearchText(event.target.value);
     }
 
     const renderRestroCardHtmls = () => {
-        if (restroCardData?.length > 0) {
-            return <RestroCard restroCardData={restroCardData} />
+        if (filterRestroCard?.length > 0) {
+            return <RestroCard restroCardData={filterRestroCard} />
         }
         else {
             return (
@@ -47,7 +57,7 @@ const Body = () => {
         <div className="body">
             <h2>Body Section</h2>
             <div className="search">
-                <input type="text" className="search-bar" placeholder="Search Here..." />
+                <input type="text" className="search-bar" placeholder="Search Here..." onChange={handleSearchText} />
             </div>
             <div className="restro-container">
                 {renderRestroCardHtmls()}

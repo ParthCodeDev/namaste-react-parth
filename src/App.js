@@ -1,18 +1,11 @@
-import React, { useEffect, useState } from "react"
+import { RouterProvider } from "react-router";
 import ReactDOM from "react-dom/client"
-import Header from "./component/Layout/Header";
-import Footer from "./component/Layout/Footer";
-import Body from "./component/Layout/Body"
-import "../index.css";
+import appRoutes from "./routes/AppRouters"
 
 
 const AppLayout = () => {
   return (
-    <div className="app">
-      <Header />
-      <Body />
-      <Footer />
-    </div>
+    <RouterProvider router={appRoutes} />
   )
 }
 
